@@ -113,6 +113,8 @@
     .btn-primary { background: linear-gradient(135deg, #ff5269, #d92547); color: white; border-color: rgba(255,255,255,.17); box-shadow: 0 10px 27px rgba(255,54,82,.22), inset 0 1px 0 rgba(255,255,255,.25); }
     .btn-primary:hover { box-shadow: 0 14px 34px rgba(255,54,82,.32); }
     .btn-glass { background: rgba(255,255,255,.055); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .btn-download { background: linear-gradient(135deg, rgba(255,67,92,.17), rgba(255,255,255,.055)); border-color: rgba(255,91,112,.44); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+    .btn-download:hover { background: rgba(255,67,92,.18); box-shadow: 0 10px 30px rgba(255,67,92,.12); }
     .btn .arrow { color: #ffd5dc; font-size: 14px; }
     .hero-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 38px; color: #828a9b; font: 8px var(--mono); letter-spacing: .1em; }
     .hero-meta b { color: var(--red); font-weight: 500; }
@@ -126,19 +128,6 @@
     .float-chip.one { top:7%; right:0; }
     .float-chip.two { bottom:7%; left:0; }
     .chip-icon { width:23px; height:23px; display:grid; place-items:center; border-radius:8px; color:#ff8a9a; background:rgba(255,67,92,.12); }
-    .terminal { position:absolute; z-index:4; right:-2%; bottom:2%; width:285px; border-radius:19px; overflow:hidden; font-size:9px; box-shadow:0 24px 65px rgba(0,0,0,.48); background:rgba(8,10,17,.78); border:1px solid rgba(255,255,255,.18); -webkit-backdrop-filter:blur(25px); backdrop-filter:blur(25px); }
-    .terminal-head { display:flex; align-items:center; justify-content:space-between; padding:11px 13px; color:#8d96a7; border-bottom:1px solid rgba(255,255,255,.11); }
-    .terminal-dots { color:#ff7184; letter-spacing:3px; }
-    .terminal-online { color:var(--green); font-size:8px; }
-    .terminal-body { padding:14px 17px 16px; color:#b5bdca; }
-    .terminal-body p { margin:0 0 8px; }
-    .prompt { color:#ff7184; }
-    .terminal-output { color:#f3f5f9; padding-left:10px; }
-    .terminal-body ul { list-style:none; padding:2px 0 0 12px; margin:0 0 9px; color:#e1e4eb; }
-    .terminal-body li { margin:5px 0; }
-    .terminal-body li::before { content:"›"; color:var(--red); margin-right:8px; }
-    .cursor { animation:blink 1s steps(2,start) infinite; color:var(--red); }
-    @keyframes blink { to { visibility:hidden; } }
     .visual-caption { position:absolute; bottom:0; left:7%; color:#81899a; font:8px var(--mono); letter-spacing:.14em; }
     .section { padding: 108px 0; }
     .section-top { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:42px; }
@@ -348,21 +337,15 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore my work <span class="arrow">↘</span></a>
             <a class="btn btn-glass" href="mailto:khalid.yahia.abdalla516@gmail.com">Contact me <span class="arrow">↗</span></a>
+            <a class="btn btn-download" href="assets/Khalid_Yahia_Abdalla_CV.pdf" download="Khalid_Yahia_Abdalla_CV.pdf">Download CV <span class="arrow">↓</span></a>
           </div>
           <div class="hero-meta"><span><b>01</b> / AGENTIC AI & LLM SYSTEMS</span><span><b>02</b> / BACKEND & WEB APPS</span><span><b>03</b> / API INTEGRATION</span></div>
         </div>
         <div class="hero-visual">
           <div class="float-chip one glass-soft"><span class="chip-icon">✳</span> Agentic AI</div>
           <div class="float-chip two glass-soft"><span class="chip-icon">⌘</span> Full-Stack</div>
-          <div class="portrait-card"><img src="https://avatars.githubusercontent.com/u/241711968?v=4" alt="Khalid Yahia Abdalla" fetchpriority="high"></div>
-          <div class="terminal">
-            <div class="terminal-head"><span class="terminal-dots">● ● ●</span><span>kldyahia@dev: ~</span><span class="terminal-online">● ONLINE</span></div>
-            <div class="terminal-body">
-              <p><span class="prompt">$</span> whoami</p><p class="terminal-output">AI Engineer + Full-Stack Developer</p>
-              <p style="margin-top:12px"><span class="prompt">$</span> focus --areas</p>
-              <ul><li>Agentic AI & LLM Apps</li><li>Backend & REST APIs</li><li>Web Applications</li><li>Workflow Automation</li></ul>
-              <p><span class="prompt">$</span> <span class="cursor">_</span></p>
-            </div>
+          <div class="portrait-card">
+            <img src="https://avatars.githubusercontent.com/u/241711968?v=4" alt="Khalid Yahia Abdalla" fetchpriority="high">
           </div>
           <span class="visual-caption">FIG. 01 — KHALID / BUILDER PROFILE</span>
         </div>
@@ -474,8 +457,15 @@
 
     <section class="section container" id="resume">
       <div class="resume-band glass reveal">
-        <div><p class="section-index">06 / ROLE-ALIGNED PROFILE</p><h2>One background.<br>Two focused directions.</h2><p>Request the CV version that best matches the opportunity.</p></div>
-        <div class="hero-actions"><a class="btn btn-primary" href="mailto:khalid.yahia.abdalla516@gmail.com?subject=AI%20Engineering%20CV%20Request">AI Engineering CV <span class="arrow">↗</span></a><a class="btn btn-glass" href="mailto:khalid.yahia.abdalla516@gmail.com?subject=Full-Stack%20CV%20Request">Full-Stack CV <span class="arrow">↗</span></a></div>
+        <div>
+          <p class="section-index">06 / DOWNLOADABLE CV</p>
+          <h2>My experience.<br>One clear document.</h2>
+          <p>Download my current two-page CV in PDF format, ready to view or share.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="assets/Khalid_Yahia_Abdalla_CV.pdf" download="Khalid_Yahia_Abdalla_CV.pdf">Download CV <span class="arrow">↓</span></a>
+          <a class="btn btn-glass" href="mailto:khalid.yahia.abdalla516@gmail.com?subject=Portfolio%20and%20CV">Contact me <span class="arrow">↗</span></a>
+        </div>
       </div>
     </section>
 
