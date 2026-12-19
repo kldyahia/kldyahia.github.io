@@ -205,12 +205,6 @@
     .timeline-item h3 { margin:6px 0 3px; font:600 14px var(--display); }
     .timeline-org { color:#d4a1aa; font-size:9px; margin-bottom:7px; }
     .timeline-item p { margin:0; color:#9ca5b3; font-size:9px; line-height:1.9; }
-    .activity { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .activity-card { padding:16px; border-radius:21px; min-height:190px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
-    .activity-card img { width:100%; height:auto; max-height:180px; object-fit:contain; }
-    .activity-card.full { grid-column:1/-1; min-height:220px; }
-    .activity-card.full img { max-height:250px; }
-    .activity-note { color:#80899a; font-size:9px; text-align:center; margin:12px 0 0; }
     .resume-band { padding:30px; border-radius:27px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:25px; background:linear-gradient(120deg,rgba(255,67,92,.14),rgba(255,255,255,.035) 55%,rgba(106,151,236,.09)); border-color:rgba(255,255,255,.15); }
     .resume-band h2 { margin:0; font:700 clamp(27px,3.6vw,40px)/1.1 var(--display); letter-spacing:-.05em; }
     .resume-band p { margin:10px 0 0; color:#a2aaba; font-size:10px; }
@@ -225,6 +219,8 @@
     .contact-link strong { font-size:10px; font-weight:600; overflow-wrap:anywhere; }
     .contact-link .arrow { color:var(--red); }
     .contact-link:hover strong { color:#ff9aa7; }
+    .contact-link.whatsapp strong, .contact-link.whatsapp .arrow { color:#83dfb0; }
+    .contact-link.whatsapp:hover strong { color:#b3f5d0; }
     .copy-email { margin-top:12px; padding:10px 13px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.045); color:#cbd2df; font:8px var(--mono); cursor:pointer; transition:.2s; }
     .copy-email:hover { border-color:rgba(255,91,112,.45); color:#fff; }
     .site-footer { padding:27px 0 36px; }
@@ -289,8 +285,6 @@
       .project-visual { height:155px; }
       .project-body { padding:20px; }
       .journey { grid-template-columns:1fr; }
-      .activity { grid-template-columns:1fr; }
-      .activity-card.full { grid-column:auto; }
       .resume-band { grid-template-columns:1fr; padding:23px; }
       .contact-shell { grid-template-columns:1fr; gap:27px; padding:27px 22px; }
       .contact-shell h2 { font-size:48px; }
@@ -321,7 +315,7 @@
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#stack">Toolkit</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#activity">GitHub</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
+        <a href="#about">About</a><a href="#stack">Toolkit</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -445,20 +439,10 @@
       </div>
     </section>
 
-    <section class="section container" id="activity">
-      <div class="section-top reveal"><div><p class="section-index">05 / OPEN SOURCE</p><h2 class="section-title">A little signal<br><span class="muted">from GitHub.</span></h2></div><p class="section-intro">Live repository activity and language insights, loaded from GitHub statistics services.</p></div>
-      <div class="activity reveal">
-        <div class="activity-card glass-soft"><img loading="lazy" src="https://github-readme-stats.vercel.app/api?username=kldyahia&show_icons=true&hide_border=true&bg_color=00000000&title_color=ff7184&icon_color=ff7184&text_color=d6dbe5&rank_icon=github" alt="Khalid's GitHub statistics"></div>
-        <div class="activity-card glass-soft"><img loading="lazy" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kldyahia&layout=compact&langs_count=7&hide_border=true&bg_color=00000000&title_color=ff7184&text_color=d6dbe5" alt="Most used programming languages"></div>
-        <div class="activity-card full glass-soft"><img loading="lazy" src="https://streak-stats.demolab.com?user=kldyahia&theme=dark&hide_border=true&background=00000000&stroke=353b4b&ring=ff7184&fire=ff7184&currStreakLabel=ff7184&sideLabels=d6dbe5&dates=8791a3" alt="GitHub contribution streak"></div>
-      </div>
-      <p class="activity-note">Statistics are provided by third-party services and may occasionally be delayed or unavailable.</p>
-    </section>
-
     <section class="section container" id="resume">
       <div class="resume-band glass reveal">
         <div>
-          <p class="section-index">06 / DOWNLOADABLE CV</p>
+          <p class="section-index">05 / DOWNLOADABLE CV</p>
           <h2>My experience.<br>One clear document.</h2>
           <p>Download my current two-page CV in PDF format, ready to view or share.</p>
         </div>
@@ -472,11 +456,12 @@
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="contact-shell glass reveal">
-          <div><p class="section-index">07 / LET'S CONNECT</p><h2>Have a good<br><span>problem to solve?</span></h2><p>Interested in AI engineering, full-stack development, or building useful products together? Let's connect.</p><a class="btn btn-primary" href="mailto:khalid.yahia.abdalla516@gmail.com">Start a conversation <span class="arrow">↗</span></a></div>
+          <div><p class="section-index">06 / LET'S CONNECT</p><h2>Have a good<br><span>problem to solve?</span></h2><p>Interested in AI engineering, full-stack development, or building useful products together? Let's connect.</p><a class="btn btn-primary" href="mailto:khalid.yahia.abdalla516@gmail.com">Start a conversation <span class="arrow">↗</span></a></div>
           <div><div class="contact-links">
             <a class="contact-link" href="mailto:khalid.yahia.abdalla516@gmail.com"><small>EMAIL</small><strong>khalid.yahia.abdalla516@gmail.com</strong><span class="arrow">↗</span></a>
             <a class="contact-link" href="https://www.linkedin.com/in/khalidyahia516" target="_blank" rel="noreferrer"><small>LINKEDIN</small><strong>/in/khalidyahia516</strong><span class="arrow">↗</span></a>
             <a class="contact-link" href="https://github.com/kldyahia" target="_blank" rel="noreferrer"><small>GITHUB</small><strong>@kldyahia</strong><span class="arrow">↗</span></a>
+            <a class="contact-link whatsapp" href="https://wa.me/kld_yahia?s=t" target="_blank" rel="noopener noreferrer"><small>WHATSAPP</small><strong>Chat with me</strong><span class="arrow">↗</span></a>
           </div><button class="copy-email" id="copyEmail" type="button">COPY EMAIL ADDRESS　↗</button></div>
         </div>
       </div>
@@ -484,7 +469,7 @@
   </main>
 
   <footer class="site-footer container">
-    <div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark">K<span>.</span></span><span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span></a><span>© <span id="year"></span> KHALID YAHIA ABDALLA</span><div class="footer-links"><a href="https://github.com/kldyahia" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/khalidyahia516" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
+    <div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark">K<span>.</span></span><span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span></a><span>© <span id="year"></span> KHALID YAHIA ABDALLA</span><div class="footer-links"><a href="https://github.com/kldyahia" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://wa.me/kld_yahia?s=t" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a><a href="https://www.linkedin.com/in/khalidyahia516" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard.</div>
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
