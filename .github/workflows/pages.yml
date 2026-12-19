@@ -69,6 +69,24 @@ jobs:
           test -s assets/tech/pydantic.svg
           test -s assets/tech/streamlit.svg
           test -s assets/tech/n8n.svg
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          names = [
+              "python", "fastapi", "javascript", "html5", "css", "docker",
+              "git", "github", "linux", "openai", "langgraph", "langchain",
+              "llamaindex", "huggingface", "qdrant", "ollama", "mistralai",
+              "pydantic", "streamlit", "n8n",
+          ]
+          html = Path("index.html").read_text()
+          for name in names:
+              path = Path("assets/tech") / f"{name}.svg"
+              assert path.is_file() and path.stat().st_size > 0, f"Missing logo: {path}"
+              ET.parse(path)
+              assert f"assets/tech/{name}.svg" in html, f"Logo not referenced: {name}"
+          print(f"Validated {len(names)} technology SVG files and references")
+          PY
           test -s assets/khalid-profile.webp
           python - <<'PY'
           from pathlib import Path
