@@ -58,8 +58,8 @@
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
       background: url("assets/technology-background.webp?v=20261219-bg") center / cover no-repeat;
-      filter: url("#remove-white-background");
-      opacity: .22;
+      filter: url("#remove-white-background") saturate(1.35) brightness(1.16) drop-shadow(0 0 9px rgba(35,125,255,.28));
+      opacity: .76;
     }
     :root[data-theme="light"] body::before { opacity: .12; }
     .filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
@@ -67,7 +67,7 @@
       body::before { background-size: auto 100vh; background-position: left center; opacity: .16; }
       :root[data-theme="light"] body::before { opacity: .09; }
     }
-    body::before {
+    body::after {
       content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .23;
       background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
       background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 80%);
