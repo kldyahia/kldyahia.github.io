@@ -76,6 +76,13 @@ jobs:
           assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Profile photo is not a valid WebP"
           print(f"Verified original profile photo ({len(image)} bytes)")
           PY
+          test -s assets/khalid-profile.webp
+          python - <<'PY'
+          from pathlib import Path
+          image = Path("assets/khalid-profile.webp").read_bytes()
+          assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Invalid profile WebP"
+          print(f"Verified profile image ({len(image)} bytes)")
+          PY
           test -s assets/khalid-portfolio-mark.webp
           test -s assets/khalid-portfolio-favicon.png
           grep -q 'assets/khalid-portfolio-mark.webp' index.html

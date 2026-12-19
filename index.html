@@ -182,7 +182,6 @@
     .tool-logo-card:hover { transform:translateY(-4px); border-color:rgba(255,91,112,.38); background:rgba(255,255,255,.075); box-shadow:0 14px 32px rgba(0,0,0,.16),0 0 20px rgba(255,67,92,.055); }
     .tool-logo-image { width:58px; height:58px; display:grid; place-items:center; }
     .tool-logo-image img { width:54px; height:54px; display:block; object-fit:contain; }
-    .tool-logo-image img[data-monochrome-logo] { filter:brightness(0) invert(1); }
     .tool-logo-card strong { color:#edf0f6; font:600 11px var(--display); line-height:1.35; }
     .tool-logo-card small { color:#9aa4b4; font:8px var(--mono); line-height:1.4; letter-spacing:.015em; }
 
@@ -316,7 +315,6 @@
     :root[data-theme="light"] .tool-logo-card:hover { background:#fff; border-color:rgba(217,42,70,.32); box-shadow:0 13px 28px rgba(47,56,79,.10),0 0 18px rgba(255,67,92,.045); }
     :root[data-theme="light"] .tool-logo-card strong { color:#202a3d; }
     :root[data-theme="light"] .tool-logo-card small { color:#68758a; }
-    :root[data-theme="light"] .tool-logo-image img[data-monochrome-logo] { filter:brightness(0); }
 
     :root[data-theme="light"] body :is(.eyebrow,.role-row,.hero-meta,.visual-caption,.section-intro,.body-copy,.text-link,.info-label,.info-card p,.principle p,.tool-top,.tool-card p,.tag,.project-count,.project-kicker,.project-body p,.timeline-date,.timeline-org,.timeline-item p,.panel-label,.resume-band p,.contact-shell p,.contact-link small,.footer-inner,.footer-links,.brand-sub) { color:#536178 !important; }
     :root[data-theme="light"] .headline-muted { color:#78869c; }
@@ -350,6 +348,18 @@
     :root[data-theme="light"] .back-top { color:#263148; background:rgba(255,255,255,.82); border-color:rgba(45,55,78,.15); }
     :root[data-theme="light"] .nav.open { background:rgba(255,255,255,.96); border-color:rgba(45,55,78,.14); }
 
+    :root[data-theme="light"] .hero-lead { color:#4b5870; }
+    :root[data-theme="light"] .role-row { color:#48566d; }
+    :root[data-theme="light"] .section-index { color:#bd2d49; }
+    :root[data-theme="light"] .tool-card h3, :root[data-theme="light"] .project-body h3,
+    :root[data-theme="light"] .timeline-item h3, :root[data-theme="light"] .info-card strong { color:#202a3d; }
+    :root[data-theme="light"] .tool-card p, :root[data-theme="light"] .project-body p,
+    :root[data-theme="light"] .timeline-item p, :root[data-theme="light"] .info-card p,
+    :root[data-theme="light"] .section-intro, :root[data-theme="light"] .resume-band p,
+    :root[data-theme="light"] .contact-shell p { color:#536178 !important; }
+    :root[data-theme="light"] .project-link, :root[data-theme="light"] .text-link { color:#98334a !important; }
+    :root[data-theme="light"] .tag { color:#45536a !important; }
+    :root[data-theme="light"] .panel-label { color:#536178 !important; }
     @media (max-width:1000px) {
       .hero-shell { grid-template-columns:1fr  .85fr; padding:36px; gap:16px; }
       h1 { font-size:clamp(48px,6.6vw,70px); }
@@ -473,9 +483,9 @@
           <div class="float-chip one glass-soft"><span class="chip-icon">✳</span> Agentic AI</div>
           <div class="float-chip two glass-soft"><span class="chip-icon">⌘</span> Full-Stack</div>
           <div class="portrait-card">
-            <img src="assets/khalid-profile.webp" alt="Khalid Yahia Abdalla" width="200" height="200" fetchpriority="high" decoding="async">
+            <img src="assets/khalid-profile.webp" alt="Khalid Yahia Abdalla" width="720" height="720" fetchpriority="high" decoding="async">
           </div>
-          <span class="visual-caption">FIG. 01 — KHALID / BUILDER PROFILE</span>
+          
         </div>
       </div>
     </section>
@@ -539,16 +549,16 @@
           <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/github.svg" alt="GitHub logo" width="56" height="56" loading="lazy"></div><strong>GitHub</strong><small>Collaboration</small></article>
           <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/linux.svg" alt="Linux logo" width="56" height="56" loading="lazy"></div><strong>Linux</strong><small>Dev environment</small></article>
           <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/openai.svg" alt="OpenAI logo" width="56" height="56" loading="lazy"></div><strong>OpenAI</strong><small>LLM integration</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langgraph.svg" data-monochrome-logo alt="LangGraph logo" width="56" height="56" loading="lazy"></div><strong>LangGraph</strong><small>Agent workflows</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langchain.svg" data-monochrome-logo alt="LangChain logo" width="56" height="56" loading="lazy"></div><strong>LangChain</strong><small>LLM orchestration</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langgraph.svg" alt="LangGraph logo" width="56" height="56" loading="lazy"></div><strong>LangGraph</strong><small>Agent workflows</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langchain.svg" alt="LangChain logo" width="56" height="56" loading="lazy"></div><strong>LangChain</strong><small>LLM orchestration</small></article>
           <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/llamaindex.svg" alt="LlamaIndex logo" width="56" height="56" loading="lazy"></div><strong>LlamaIndex</strong><small>RAG pipelines</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/huggingface.svg" data-monochrome-logo alt="Hugging Face logo" width="56" height="56" loading="lazy"></div><strong>Hugging Face</strong><small>Models &amp; embeddings</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/qdrant.svg" data-monochrome-logo alt="Qdrant logo" width="56" height="56" loading="lazy"></div><strong>Qdrant</strong><small>Vector search</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/ollama.svg" data-monochrome-logo alt="Ollama logo" width="56" height="56" loading="lazy"></div><strong>Ollama</strong><small>Local models</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/mistralai.svg" data-monochrome-logo alt="Mistral AI logo" width="56" height="56" loading="lazy"></div><strong>Mistral AI</strong><small>Language models</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/pydantic.svg" data-monochrome-logo alt="Pydantic logo" width="56" height="56" loading="lazy"></div><strong>Pydantic</strong><small>Data validation</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/streamlit.svg" data-monochrome-logo alt="Streamlit logo" width="56" height="56" loading="lazy"></div><strong>Streamlit</strong><small>AI dashboards</small></article>
-          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/n8n.svg" data-monochrome-logo alt="n8n logo" width="56" height="56" loading="lazy"></div><strong>n8n</strong><small>Workflow automation</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/huggingface.svg" alt="Hugging Face logo" width="56" height="56" loading="lazy"></div><strong>Hugging Face</strong><small>Models &amp; embeddings</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/qdrant.svg" alt="Qdrant logo" width="56" height="56" loading="lazy"></div><strong>Qdrant</strong><small>Vector search</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/ollama.svg" alt="Ollama logo" width="56" height="56" loading="lazy"></div><strong>Ollama</strong><small>Local models</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/mistralai.svg" alt="Mistral AI logo" width="56" height="56" loading="lazy"></div><strong>Mistral AI</strong><small>Language models</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/pydantic.svg" alt="Pydantic logo" width="56" height="56" loading="lazy"></div><strong>Pydantic</strong><small>Data validation</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/streamlit.svg" alt="Streamlit logo" width="56" height="56" loading="lazy"></div><strong>Streamlit</strong><small>AI dashboards</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/n8n.svg" alt="n8n logo" width="56" height="56" loading="lazy"></div><strong>n8n</strong><small>Workflow automation</small></article>
         </div>
       </div>
     </div>
