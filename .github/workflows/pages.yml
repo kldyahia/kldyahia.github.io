@@ -47,6 +47,16 @@ jobs:
           grep -q 'href="./assets/Khalid_Yahia_Abdalla_CV.pdf' index.html
           grep -q 'id="themeToggle"' index.html
           grep -q 'class="tech-showcase reveal"' index.html
+          test -s assets/tech/langgraph.svg
+          test -s assets/tech/langchain.svg
+          test -s assets/tech/huggingface.svg
+          test -s assets/tech/qdrant.svg
+          test -s assets/tech/ollama.svg
+          test -s assets/tech/mistralai.svg
+          test -s assets/tech/pydantic.svg
+          test -s assets/tech/streamlit.svg
+          test -s assets/tech/n8n.svg
+          test -s assets/tech/openai.svg
           grep -q 'data-skill-icon="python"' index.html
           grep -q 'data-skill-icon="fastapi"' index.html
           grep -q 'LangGraph' index.html
