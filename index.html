@@ -10,7 +10,7 @@
   <meta property="og:description" content="Building intelligent systems and practical digital experiences.">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/241711968?v=4">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/khalid-portfolio-mark.webp" type="image/webp" sizes="256x256">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -81,7 +81,8 @@
     }
     .header-inner { min-height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 11px; min-width: 190px; }
-    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: white; font: 700 18px var(--display); background: linear-gradient(145deg, #ff5b70, #8c1834); box-shadow: 0 5px 24px rgba(255,67,92,.25), inset 0 1px 0 rgba(255,255,255,.3); }
+    .brand-mark { width: 46px; height: 46px; flex: 0 0 46px; display: block; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: #080910; box-shadow: 0 7px 26px rgba(255,67,92,.22), inset 0 1px 0 rgba(255,255,255,.16); transition: transform .25s, box-shadow .25s; }
+    .brand:hover .brand-mark { transform: translateY(-2px) scale(1.035); box-shadow: 0 10px 30px rgba(255,67,92,.3); }
     .brand-name { display: block; font: 600 11px var(--mono); letter-spacing: .1em; }
     .brand-sub { display: block; margin-top: 2px; font: 8px var(--mono); letter-spacing: .13em; color: var(--soft); }
     .nav { display: flex; align-items: center; gap: 24px; font-size: 9px; letter-spacing: .04em; color: #bec4d0; }
@@ -223,9 +224,11 @@
     .contact-link.whatsapp:hover strong { color:#b3f5d0; }
     .copy-email { margin-top:12px; padding:10px 13px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.045); color:#cbd2df; font:8px var(--mono); cursor:pointer; transition:.2s; }
     .copy-email:hover { border-color:rgba(255,91,112,.45); color:#fff; }
-    .site-footer { padding:27px 0 36px; }
-    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; color:#818a99; font:8px var(--mono); letter-spacing:.08em; }
-    .footer-links { display:flex; gap:18px; }
+    .site-footer { padding:25px 0 38px; }
+    .footer-inner { display:grid; grid-template-columns:minmax(190px,1fr) auto minmax(330px,1fr); align-items:center; gap:24px; min-height:88px; padding:16px 21px; border:1px solid rgba(255,255,255,.11); border-radius:23px; background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.18); -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); color:#929bab; font:8px var(--mono); letter-spacing:.08em; }
+    .footer-inner > span { justify-self:center; white-space:nowrap; }
+    .footer-links { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:18px; }
+    .footer-links a { transition:color .2s; white-space:nowrap; }
     .footer-links a:hover { color:#ff8797; }
     .toast { position:fixed; z-index:100; bottom:24px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 17px; border:1px solid rgba(255,255,255,.17); border-radius:14px; background:rgba(16,19,29,.88); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); box-shadow:var(--shadow); font:9px var(--mono); transition:.28s; }
     .toast.show { opacity:1; transform:translate(-50%,0); }
@@ -288,8 +291,9 @@
       .resume-band { grid-template-columns:1fr; padding:23px; }
       .contact-shell { grid-template-columns:1fr; gap:27px; padding:27px 22px; }
       .contact-shell h2 { font-size:48px; }
-      .footer-inner { flex-wrap:wrap; }
-      .footer-links { width:100%; order:3; }
+      .footer-inner { grid-template-columns:1fr; justify-items:start; gap:14px; padding:18px; }
+      .footer-inner > span { justify-self:start; }
+      .footer-links { width:100%; justify-content:space-between; order:3; gap:12px; }
     }
     @media (max-width:420px) {
       .toolkit-grid { grid-template-columns:1fr; }
@@ -310,7 +314,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Khalid Yahia Abdalla home">
-        <span class="brand-mark">K<span>.</span></span>
+        <img class="brand-mark" src="assets/khalid-portfolio-mark.webp" alt="" width="46" height="46" decoding="async">
         <span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -469,7 +473,7 @@
   </main>
 
   <footer class="site-footer container">
-    <div class="footer-inner"><a class="brand" href="#top"><span class="brand-mark">K<span>.</span></span><span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span></a><span>© <span id="year"></span> KHALID YAHIA ABDALLA</span><div class="footer-links"><a href="https://github.com/kldyahia" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://wa.me/kld_yahia?s=t" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a><a href="https://www.linkedin.com/in/khalidyahia516" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
+    <div class="footer-inner"><a class="brand" href="#top"><img class="brand-mark" src="assets/khalid-portfolio-mark.webp" alt="" width="46" height="46" decoding="async"><span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span></a><span>© <span id="year"></span> KHALID YAHIA ABDALLA</span><div class="footer-links"><a href="https://github.com/kldyahia" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://wa.me/kld_yahia?s=t" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a><a href="https://www.linkedin.com/in/khalidyahia516" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#top">BACK TO TOP ↑</a></div></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard.</div>
   <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
