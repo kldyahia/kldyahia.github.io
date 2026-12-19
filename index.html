@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Khalid Yahia Abdalla — AI × Full-Stack">
   <meta property="og:description" content="Building intelligent systems and practical digital experiences.">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/241711968?v=4">
+  <meta property="og:image" content="https://kldyahia.github.io/KHALID-YAHIA-PORTFOLIO/assets/khalid-profile.webp">
   <meta name="color-scheme" content="dark light">
   <script>
     try {
@@ -137,7 +137,7 @@
     .portrait-card { position: relative; width: min(355px,76%); aspect-ratio: 1; padding: 10px; border-radius: 50%; background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.025)); border: 1px solid rgba(255,255,255,.23); box-shadow: 0 28px 80px rgba(0,0,0,.45), 0 0 55px rgba(255,67,92,.13), inset 0 1px 0 rgba(255,255,255,.23); }
     .portrait-card::before { content:""; position:absolute; inset:-12px; border-radius:50%; border:1px solid rgba(255,91,112,.48); box-shadow:0 0 28px rgba(255,67,92,.12); }
     .portrait-card::after { content:""; position:absolute; inset:-25px; border-radius:50%; border:1px dashed rgba(255,255,255,.16); animation:orbit 35s linear infinite; }
-    .portrait-card img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 34%; border:1px solid rgba(255,255,255,.23); }
+    .portrait-card img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center; border:1px solid rgba(255,255,255,.23); }
     @keyframes orbit { to { transform:rotate(360deg); } }
     .float-chip { position:absolute; z-index:3; display:flex; align-items:center; gap:9px; padding:11px 14px; border-radius:15px; color:#f3f5f9; font:9px var(--mono); }
     .float-chip.one { top:7%; right:0; }
@@ -176,22 +176,16 @@
     .tech-showcase-head h3 { margin:0; font:700 clamp(25px,3.4vw,39px)/1.08 var(--display); letter-spacing:-.055em; }
     .tech-showcase-head h3 span { color:#8993a6; }
     .tech-showcase-copy { max-width:390px; margin:0 0 4px; color:#9da6b5; font-size:10px; line-height:1.9; }
-    .tech-logo-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px; }
-    .tech-logo-card { min-height:126px; padding:16px 10px; border-radius:19px; display:flex; align-items:center; justify-content:center; transition:transform .24s,border-color .24s,background .24s,box-shadow .24s; }
-    .tech-logo-card.is-unavailable, .ecosystem-logo-item.is-unavailable { display:none; }
-    .tech-logo-card:hover { transform:translateY(-5px); border-color:rgba(255,91,112,.4); background:rgba(255,255,255,.075); box-shadow:0 16px 36px rgba(0,0,0,.18),0 0 22px rgba(255,67,92,.07); }
-    .tech-icon-wrap { width:78px; height:78px; display:grid; place-items:center; }
-    .tech-icon-wrap img { width:74px; height:74px; object-fit:contain; transition:transform .24s; }
-    .tech-logo-card:hover .tech-icon-wrap img { transform:scale(1.08); }
-    .ecosystem-panel { margin-top:13px; padding:20px 22px 18px; border-radius:21px; }
-    .ecosystem-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; color:#929bac; font:8px var(--mono); letter-spacing:.12em; }
-    .ecosystem-live { display:inline-flex; align-items:center; gap:7px; color:#81dcb9; white-space:nowrap; }
-    .ecosystem-live i { width:6px; height:6px; border-radius:50%; background:#81dcb9; box-shadow:0 0 10px rgba(129,220,185,.65); }
-    .ecosystem-chips { display:flex; flex-wrap:wrap; align-items:center; gap:11px; }
-    .ecosystem-logo-item { width:62px; height:62px; padding:10px; display:grid; place-items:center; border-radius:18px; border:1px solid rgba(255,255,255,.10); background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); box-shadow:inset 0 1px 0 rgba(255,255,255,.07); transition:transform .22s,border-color .22s,background .22s,box-shadow .22s; }
-    .ecosystem-logo-item:hover { transform:translateY(-4px) scale(1.04); border-color:rgba(255,91,112,.38); background:rgba(255,67,92,.08); box-shadow:0 10px 24px rgba(0,0,0,.14),0 0 18px rgba(255,67,92,.07); }
-    .ecosystem-logo-item img { display:block; width:100%; height:100%; object-fit:contain; filter:brightness(0) invert(1); }
-    .ecosystem-logo-item.llamaindex img { width:42px; height:42px; filter:none; }
+    .tech-wall { padding:20px; border-radius:25px; background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018)); }
+    .tool-logo-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px; }
+    .tool-logo-card { min-width:0; min-height:142px; padding:16px 10px 13px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; text-align:center; border:1px solid rgba(255,255,255,.085); border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); box-shadow:inset 0 1px 0 rgba(255,255,255,.055); transition:transform .23s,border-color .23s,background .23s,box-shadow .23s; }
+    .tool-logo-card:hover { transform:translateY(-4px); border-color:rgba(255,91,112,.38); background:rgba(255,255,255,.075); box-shadow:0 14px 32px rgba(0,0,0,.16),0 0 20px rgba(255,67,92,.055); }
+    .tool-logo-image { width:58px; height:58px; display:grid; place-items:center; }
+    .tool-logo-image img { width:54px; height:54px; display:block; object-fit:contain; }
+    .tool-logo-image img[data-monochrome-logo] { filter:brightness(0) invert(1); }
+    .tool-logo-card strong { color:#edf0f6; font:600 11px var(--display); line-height:1.35; }
+    .tool-logo-card small { color:#9aa4b4; font:8px var(--mono); line-height:1.4; letter-spacing:.015em; }
+
     .tool-card { padding:22px; min-height:205px; border-radius:22px; transition:transform .25s,border-color .25s,background .25s; }
     .tool-card:hover { transform:translateY(-5px); border-color:rgba(255,91,112,.35); background:rgba(255,255,255,.07); }
     .tool-top { display:flex; justify-content:space-between; color:#818a99; font:8px var(--mono); letter-spacing:.1em; }
@@ -316,14 +310,25 @@
     :root[data-theme="light"] .contact-link small { color:#718096; }
     :root[data-theme="light"] .tech-showcase { border-color:rgba(45,55,78,.12); }
     :root[data-theme="light"] .tech-showcase-head h3 span { color:#8691a6; }
-    :root[data-theme="light"] .tech-showcase-copy { color:#5f6b80; }
-    :root[data-theme="light"] .tech-logo-card { background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.53)); border-color:rgba(45,55,78,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(47,56,79,.06); }
-    :root[data-theme="light"] .tech-logo-card:hover { background:rgba(255,255,255,.95); border-color:rgba(217,42,70,.32); box-shadow:0 16px 36px rgba(47,56,79,.11),0 0 22px rgba(255,67,92,.05); }
-    :root[data-theme="light"] .ecosystem-panel { background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.52)); border-color:rgba(45,55,78,.12); }
-    :root[data-theme="light"] .ecosystem-heading { color:#718096; }
-    :root[data-theme="light"] .ecosystem-logo-item { background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.58)); border-color:rgba(45,55,78,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(47,56,79,.06); }
-    :root[data-theme="light"] .ecosystem-logo-item img[data-monochrome-logo] { filter:brightness(0); }
-    :root[data-theme="light"] .ecosystem-logo-item.llamaindex img { filter:none; }
+    :root[data-theme="light"] .tech-showcase-copy { color:#536178; }
+    :root[data-theme="light"] .tech-wall { background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.61)); border-color:rgba(45,55,78,.13); box-shadow:0 18px 48px rgba(47,56,79,.09),inset 0 1px 0 rgba(255,255,255,.96); }
+    :root[data-theme="light"] .tool-logo-card { background:linear-gradient(145deg,rgba(255,255,255,.93),rgba(246,248,252,.78)); border-color:rgba(45,55,78,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 7px 18px rgba(47,56,79,.045); }
+    :root[data-theme="light"] .tool-logo-card:hover { background:#fff; border-color:rgba(217,42,70,.32); box-shadow:0 13px 28px rgba(47,56,79,.10),0 0 18px rgba(255,67,92,.045); }
+    :root[data-theme="light"] .tool-logo-card strong { color:#202a3d; }
+    :root[data-theme="light"] .tool-logo-card small { color:#68758a; }
+    :root[data-theme="light"] .tool-logo-image img[data-monochrome-logo] { filter:brightness(0); }
+
+    :root[data-theme="light"] body :is(.eyebrow,.role-row,.hero-meta,.visual-caption,.section-intro,.body-copy,.text-link,.info-label,.info-card p,.principle p,.tool-top,.tool-card p,.tag,.project-count,.project-kicker,.project-body p,.timeline-date,.timeline-org,.timeline-item p,.panel-label,.resume-band p,.contact-shell p,.contact-link small,.footer-inner,.footer-links,.brand-sub) { color:#536178 !important; }
+    :root[data-theme="light"] .headline-muted { color:#78869c; }
+    :root[data-theme="light"] .section-title .muted { color:#7b879d; }
+    :root[data-theme="light"] .text-link { color:#9d344b !important; }
+    :root[data-theme="light"] .tag.learning, :root[data-theme="light"] .project-kicker b, :root[data-theme="light"] .timeline-date { color:#ad3049 !important; }
+    :root[data-theme="light"] .float-chip { color:#263148; }
+    :root[data-theme="light"] .chip-icon { color:#a82c48; background:rgba(229,47,77,.10); }
+    :root[data-theme="light"] .btn-glass { color:#263148; background:rgba(255,255,255,.68); border-color:rgba(45,55,78,.16); }
+    :root[data-theme="light"] .btn-download { color:#263148; }
+    :root[data-theme="light"] .btn-download .arrow, :root[data-theme="light"] .btn-glass .arrow { color:#b32c48; }
+
 
     :root[data-theme="light"] .toolkit { background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(228,233,243,.56)); border-color:rgba(45,55,78,.10); }
     :root[data-theme="light"] .tool-card:hover { background:rgba(255,255,255,.78); }
@@ -395,13 +400,11 @@
       .tech-showcase { margin-top:55px; padding-top:38px; }
       .tech-showcase-head { display:block; }
       .tech-showcase-copy { margin-top:12px; }
-      .tech-logo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-      .tech-logo-card { min-height:112px; padding:12px 7px; }
-      .tech-icon-wrap { width:68px; height:68px; }
-      .tech-icon-wrap img { width:64px; height:64px; }
-      .ecosystem-panel { padding:17px; }
-      .ecosystem-chips { gap:9px; }
-      .ecosystem-logo-item { width:54px; height:54px; padding:9px; }
+      .tech-wall { padding:14px; }
+      .tool-logo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+      .tool-logo-card { min-height:128px; padding:12px 7px; }
+      .tool-logo-image { width:54px; height:54px; }
+      .tool-logo-image img { width:50px; height:50px; }
       .tool-card { min-height:0; padding:17px; }
       .tool-card p { min-height:0; }
       .projects-toolbar { align-items:flex-start; flex-direction:column; }
@@ -419,10 +422,8 @@
     }
     @media (max-width:420px) {
       .toolkit-grid { grid-template-columns:1fr; }
-      .tech-logo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .ecosystem-heading { align-items:flex-start; flex-direction:column; }
-      .ecosystem-chips { gap:8px; }
-      .ecosystem-logo-item { width:50px; height:50px; border-radius:15px; padding:8px; }
+      .tool-logo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tool-logo-card { min-height:118px; }
       h1 { font-size:46px; }
       .hero-actions .btn { flex:1; }
       .contact-link { grid-template-columns:65px 1fr 13px; }
@@ -472,7 +473,7 @@
           <div class="float-chip one glass-soft"><span class="chip-icon">✳</span> Agentic AI</div>
           <div class="float-chip two glass-soft"><span class="chip-icon">⌘</span> Full-Stack</div>
           <div class="portrait-card">
-            <img src="https://avatars.githubusercontent.com/u/241711968?v=4" alt="Khalid Yahia Abdalla" fetchpriority="high">
+            <img src="assets/khalid-profile.webp" alt="Khalid Yahia Abdalla" width="200" height="200" fetchpriority="high" decoding="async">
           </div>
           <span class="visual-caption">FIG. 01 — KHALID / BUILDER PROFILE</span>
         </div>
@@ -526,32 +527,28 @@
         </div>
         <p class="tech-showcase-copy">A closer look at the languages, frameworks, and engineering tools I use across AI applications, backend services, and software delivery.</p>
       </div>
-      <div class="tech-logo-grid" aria-label="Programming languages and engineering tools">
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="python" src="https://skillicons.dev/icons?i=python&amp;theme=dark" alt="Python logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="fastapi" src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" alt="FastAPI logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="js" src="https://skillicons.dev/icons?i=js&amp;theme=dark" alt="JavaScript logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="html" src="https://skillicons.dev/icons?i=html&amp;theme=dark" alt="HTML5 logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="css" src="https://skillicons.dev/icons?i=css&amp;theme=dark" alt="CSS3 logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="docker" src="https://skillicons.dev/icons?i=docker&amp;theme=dark" alt="Docker logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="git" src="https://skillicons.dev/icons?i=git&amp;theme=dark" alt="Git logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="github" src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="GitHub logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="linux" src="https://skillicons.dev/icons?i=linux&amp;theme=dark" alt="Linux logo" width="64" height="64" loading="lazy" decoding="async"></div></article>
-        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="ai" src="https://skillicons.dev/icons?i=ai&amp;theme=dark" alt="AI technology icon" width="64" height="64" loading="lazy" decoding="async"></div></article>
-      </div>
-      <div class="ecosystem-panel glass-soft">
-        <div class="ecosystem-heading"><span>AI &amp; AUTOMATION ECOSYSTEM</span><span class="ecosystem-live"><i></i> HANDS-ON TOOLKIT</span></div>
-        <div class="ecosystem-chips" aria-label="AI and automation technology logos">
-          <span class="ecosystem-logo-item"><img src="assets/tech/langgraph.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/langchain.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item llamaindex"><img src="https://cdn.jsdelivr.net/npm/@thesvg/icons/icons/llamaindex.svg" alt="" width="42" height="42" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/openai.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/huggingface.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/qdrant.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/ollama.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/mistralai.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/pydantic.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/streamlit.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-          <span class="ecosystem-logo-item"><img src="assets/tech/n8n.svg" data-monochrome-logo alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+      <div class="tech-wall glass-soft" aria-label="Tools and technologies">
+        <div class="tool-logo-grid">
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/python.svg" alt="Python logo" width="56" height="56" loading="lazy"></div><strong>Python</strong><small>AI &amp; APIs</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/fastapi.svg" alt="FastAPI logo" width="56" height="56" loading="lazy"></div><strong>FastAPI</strong><small>REST services</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/javascript.svg" alt="JavaScript logo" width="56" height="56" loading="lazy"></div><strong>JavaScript</strong><small>Web apps</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/html5.svg" alt="HTML5 logo" width="56" height="56" loading="lazy"></div><strong>HTML5</strong><small>Markup</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/css.svg" alt="CSS3 logo" width="56" height="56" loading="lazy"></div><strong>CSS3</strong><small>Styling</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/docker.svg" alt="Docker logo" width="56" height="56" loading="lazy"></div><strong>Docker</strong><small>Containers</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/git.svg" alt="Git logo" width="56" height="56" loading="lazy"></div><strong>Git</strong><small>Version control</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/github.svg" alt="GitHub logo" width="56" height="56" loading="lazy"></div><strong>GitHub</strong><small>Collaboration</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/linux.svg" alt="Linux logo" width="56" height="56" loading="lazy"></div><strong>Linux</strong><small>Dev environment</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/openai.svg" alt="OpenAI logo" width="56" height="56" loading="lazy"></div><strong>OpenAI</strong><small>LLM integration</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langgraph.svg" data-monochrome-logo alt="LangGraph logo" width="56" height="56" loading="lazy"></div><strong>LangGraph</strong><small>Agent workflows</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/langchain.svg" data-monochrome-logo alt="LangChain logo" width="56" height="56" loading="lazy"></div><strong>LangChain</strong><small>LLM orchestration</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img class="brand-logo" src="assets/tech/llamaindex.svg" alt="LlamaIndex logo" width="56" height="56" loading="lazy"></div><strong>LlamaIndex</strong><small>RAG pipelines</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/huggingface.svg" data-monochrome-logo alt="Hugging Face logo" width="56" height="56" loading="lazy"></div><strong>Hugging Face</strong><small>Models &amp; embeddings</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/qdrant.svg" data-monochrome-logo alt="Qdrant logo" width="56" height="56" loading="lazy"></div><strong>Qdrant</strong><small>Vector search</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/ollama.svg" data-monochrome-logo alt="Ollama logo" width="56" height="56" loading="lazy"></div><strong>Ollama</strong><small>Local models</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/mistralai.svg" data-monochrome-logo alt="Mistral AI logo" width="56" height="56" loading="lazy"></div><strong>Mistral AI</strong><small>Language models</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/pydantic.svg" data-monochrome-logo alt="Pydantic logo" width="56" height="56" loading="lazy"></div><strong>Pydantic</strong><small>Data validation</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/streamlit.svg" data-monochrome-logo alt="Streamlit logo" width="56" height="56" loading="lazy"></div><strong>Streamlit</strong><small>AI dashboards</small></article>
+          <article class="tool-logo-card"><div class="tool-logo-image"><img src="assets/tech/n8n.svg" data-monochrome-logo alt="n8n logo" width="56" height="56" loading="lazy"></div><strong>n8n</strong><small>Workflow automation</small></article>
         </div>
       </div>
     </div>
@@ -667,9 +664,6 @@
         themeToggle.setAttribute("aria-label", "Switch to " + (isLight ? "dark" : "light") + " mode");
         themeToggle.title = "Switch to " + (isLight ? "dark" : "light") + " mode";
         themeMeta.setAttribute("content", isLight ? "#f0f2f8" : "#080910");
-        document.querySelectorAll("[data-skill-icon]").forEach(function (icon) {
-          icon.src = "https://skillicons.dev/icons?i=" + encodeURIComponent(icon.dataset.skillIcon) + "&theme=" + (isLight ? "light" : "dark");
-        });
         if (persist) {
           try { localStorage.setItem("kldyahia-portfolio-theme", isLight ? "light" : "dark"); }
           catch (error) {}
@@ -677,16 +671,10 @@
       }
 
       applyTheme(document.documentElement.dataset.theme || "dark", false);
-      document.querySelectorAll(".tech-icon-wrap img").forEach(function (icon) {
+      document.querySelectorAll(".tool-logo-card img").forEach(function (icon) {
         icon.addEventListener("error", function () {
-          const card = icon.closest(".tech-logo-card");
+          const card = icon.closest(".tool-logo-card");
           if (card) card.classList.add("is-unavailable");
-        });
-      });
-      document.querySelectorAll(".ecosystem-logo-item img").forEach(function (icon) {
-        icon.addEventListener("error", function () {
-          const item = icon.closest(".ecosystem-logo-item");
-          if (item) item.classList.add("is-unavailable");
         });
       });
       themeToggle.addEventListener("click", function () {

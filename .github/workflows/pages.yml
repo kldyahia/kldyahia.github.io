@@ -46,9 +46,22 @@ jobs:
           head -c 5 assets/Khalid_Yahia_Abdalla_CV.pdf | grep -q '%PDF-'
           grep -q 'href="./assets/Khalid_Yahia_Abdalla_CV.pdf' index.html
           grep -q 'id="themeToggle"' index.html
-          grep -q 'class="tech-showcase reveal"' index.html
+          grep -q 'class="tech-wall glass-soft"' index.html
+          grep -q 'src="assets/khalid-profile.webp"' index.html
+          if grep -q 'skillicons.dev\|avatars.githubusercontent.com' index.html; then echo "External profile or Skill Icons URL remains"; exit 1; fi
+          test -s assets/tech/python.svg
+          test -s assets/tech/fastapi.svg
+          test -s assets/tech/javascript.svg
+          test -s assets/tech/html5.svg
+          test -s assets/tech/css.svg
+          test -s assets/tech/docker.svg
+          test -s assets/tech/git.svg
+          test -s assets/tech/github.svg
+          test -s assets/tech/linux.svg
+          test -s assets/tech/openai.svg
           test -s assets/tech/langgraph.svg
           test -s assets/tech/langchain.svg
+          test -s assets/tech/llamaindex.svg
           test -s assets/tech/huggingface.svg
           test -s assets/tech/qdrant.svg
           test -s assets/tech/ollama.svg
@@ -56,10 +69,13 @@ jobs:
           test -s assets/tech/pydantic.svg
           test -s assets/tech/streamlit.svg
           test -s assets/tech/n8n.svg
-          test -s assets/tech/openai.svg
-          grep -q 'data-skill-icon="python"' index.html
-          grep -q 'data-skill-icon="fastapi"' index.html
-          grep -q 'LangGraph' index.html
+          test -s assets/khalid-profile.webp
+          python - <<'PY'
+          from pathlib import Path
+          image = Path("assets/khalid-profile.webp").read_bytes()
+          assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Profile photo is not a valid WebP"
+          print(f"Verified original profile photo ({len(image)} bytes)")
+          PY
           test -s assets/khalid-portfolio-mark.webp
           test -s assets/khalid-portfolio-favicon.png
           grep -q 'assets/khalid-portfolio-mark.webp' index.html
