@@ -87,6 +87,16 @@ jobs:
               assert f"assets/tech/{name}.svg" in html, f"Logo not referenced: {name}"
           print(f"Validated {len(names)} technology SVG files and references")
           PY
+          test -s assets/technology-background.webp
+          python - <<'PY'
+          from pathlib import Path
+          image = Path("assets/technology-background.webp").read_bytes()
+          assert image[:4] == b"RIFF" and image[8:12] == b"WEBP", "Technology background is not a valid WebP"
+          html = Path("index.html").read_text()
+          assert 'assets/technology-background.webp' in html, "Background image is not referenced"
+          assert 'id="remove-white-background"' in html, "White-background keying filter is missing"
+          print(f"Verified fixed background artwork ({len(image)} bytes)")
+          PY
           test -s assets/khalid-profile.webp
           python - <<'PY'
           from pathlib import Path

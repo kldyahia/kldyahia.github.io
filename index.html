@@ -52,7 +52,20 @@
         radial-gradient(ellipse at 91% 21%, rgba(53,91,154,.13), transparent 36rem),
         radial-gradient(ellipse at 46% 68%, rgba(157,38,61,.08), transparent 42rem),
         var(--bg);
-      font: 15px/1.7 var(--sans); overflow-x: hidden;
+      font: 15px/1.7 var(--sans); overflow-x: hidden; isolation: isolate;
+    }
+    /* Fixed decorative artwork: white pixels are keyed out so only the circuitry remains. */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background: url("assets/technology-background.webp?v=20261219-bg") center / cover no-repeat;
+      filter: url("#remove-white-background");
+      opacity: .22;
+    }
+    :root[data-theme="light"] body::before { opacity: .12; }
+    .filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    @media (max-width: 760px) {
+      body::before { background-size: auto 100vh; background-position: left center; opacity: .16; }
+      :root[data-theme="light"] body::before { opacity: .09; }
     }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .23;
@@ -447,6 +460,15 @@
   </style>
 </head>
 <body>
+  <svg class="filter-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <filter id="remove-white-background" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        -1 -1 -1 0 3"/>
+    </filter>
+  </svg>
   <div class="ambient" id="ambient" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-inner">
