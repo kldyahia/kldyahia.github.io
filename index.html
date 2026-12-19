@@ -170,6 +170,33 @@
     .principle p { margin:0; color:#919aa9; font-size:9px; line-height:1.85; }
     .toolkit { background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.035)); border-block:1px solid rgba(255,255,255,.07); }
     .toolkit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .tech-showcase { margin-top:76px; padding-top:52px; border-top:1px solid rgba(255,255,255,.09); }
+    .tech-showcase-head { display:flex; align-items:end; justify-content:space-between; gap:26px; margin-bottom:24px; }
+    .tech-showcase-head .section-index { margin-bottom:10px; }
+    .tech-showcase-head h3 { margin:0; font:700 clamp(25px,3.4vw,39px)/1.08 var(--display); letter-spacing:-.055em; }
+    .tech-showcase-head h3 span { color:#8993a6; }
+    .tech-showcase-copy { max-width:390px; margin:0 0 4px; color:#9da6b5; font-size:10px; line-height:1.9; }
+    .tech-logo-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px; }
+    .tech-logo-card { min-height:142px; padding:17px 12px 14px; border-radius:19px; display:flex; align-items:center; flex-direction:column; justify-content:center; gap:5px; text-align:center; transition:transform .24s,border-color .24s,background .24s,box-shadow .24s; }
+    .tech-logo-card:hover { transform:translateY(-5px); border-color:rgba(255,91,112,.4); background:rgba(255,255,255,.075); box-shadow:0 16px 36px rgba(0,0,0,.18),0 0 22px rgba(255,67,92,.07); }
+    .tech-icon-wrap { width:66px; height:66px; display:grid; place-items:center; margin-bottom:3px; }
+    .tech-icon-wrap img { width:62px; height:62px; object-fit:contain; transition:transform .24s; }
+    .tech-logo-card:hover .tech-icon-wrap img { transform:scale(1.08); }
+    .tech-icon-wrap span { display:none; width:54px; height:54px; place-items:center; border-radius:17px; color:#ff8797; background:linear-gradient(145deg,rgba(255,67,92,.20),rgba(255,255,255,.05)); border:1px solid rgba(255,91,112,.32); font:600 13px var(--mono); box-shadow:0 8px 24px rgba(255,67,92,.10); }
+    .tech-icon-wrap.is-fallback img { display:none; }
+    .tech-icon-wrap.is-fallback span { display:grid; }
+    .tech-logo-card strong { font:600 11px var(--display); color:#e9ecf3; }
+    .tech-logo-card small { color:#8993a5; font:8px var(--mono); letter-spacing:.035em; }
+    .ecosystem-panel { margin-top:13px; padding:20px 22px 18px; border-radius:21px; }
+    .ecosystem-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; color:#929bac; font:8px var(--mono); letter-spacing:.12em; }
+    .ecosystem-live { display:inline-flex; align-items:center; gap:7px; color:#81dcb9; white-space:nowrap; }
+    .ecosystem-live i { width:6px; height:6px; border-radius:50%; background:#81dcb9; box-shadow:0 0 10px rgba(129,220,185,.65); }
+    .ecosystem-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .ecosystem-chips span { padding:8px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.11); background:rgba(255,255,255,.045); color:#d4dae5; font:8px var(--mono); transition:background .2s,border-color .2s,transform .2s; }
+    .ecosystem-chips span:hover { transform:translateY(-2px); border-color:rgba(255,91,112,.35); background:rgba(255,67,92,.10); }
+    .ecosystem-panel p { margin:14px 0 0; color:#8892a3; font-size:9px; line-height:1.8; }
+    .tech-attribution { margin-top:13px; text-align:right; color:#778194; font:8px var(--mono); }
+    .tech-attribution a { color:#c98b98; border-bottom:1px solid rgba(255,91,112,.3); }
     .tool-card { padding:22px; min-height:205px; border-radius:22px; transition:transform .25s,border-color .25s,background .25s; }
     .tool-card:hover { transform:translateY(-5px); border-color:rgba(255,91,112,.35); background:rgba(255,255,255,.07); }
     .tool-top { display:flex; justify-content:space-between; color:#818a99; font:8px var(--mono); letter-spacing:.1em; }
@@ -292,6 +319,19 @@
     :root[data-theme="light"] .info-label, :root[data-theme="light"] .info-card p, :root[data-theme="light"] .tool-top,
     :root[data-theme="light"] .project-count, :root[data-theme="light"] .project-kicker, :root[data-theme="light"] .panel-label,
     :root[data-theme="light"] .contact-link small { color:#718096; }
+    :root[data-theme="light"] .tech-showcase { border-color:rgba(45,55,78,.12); }
+    :root[data-theme="light"] .tech-showcase-head h3 span { color:#8691a6; }
+    :root[data-theme="light"] .tech-showcase-copy { color:#5f6b80; }
+    :root[data-theme="light"] .tech-logo-card { background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.53)); border-color:rgba(45,55,78,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 28px rgba(47,56,79,.06); }
+    :root[data-theme="light"] .tech-logo-card:hover { background:rgba(255,255,255,.95); border-color:rgba(217,42,70,.32); box-shadow:0 16px 36px rgba(47,56,79,.11),0 0 22px rgba(255,67,92,.05); }
+    :root[data-theme="light"] .tech-logo-card strong { color:#263148; }
+    :root[data-theme="light"] .tech-logo-card small { color:#718096; }
+    :root[data-theme="light"] .ecosystem-panel { background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,255,255,.52)); border-color:rgba(45,55,78,.12); }
+    :root[data-theme="light"] .ecosystem-heading { color:#718096; }
+    :root[data-theme="light"] .ecosystem-chips span { color:#4d5a70; background:rgba(255,255,255,.73); border-color:rgba(45,55,78,.13); }
+    :root[data-theme="light"] .ecosystem-panel p, :root[data-theme="light"] .tech-attribution { color:#718096; }
+    :root[data-theme="light"] .tech-attribution a { color:#a43d54; }
+
     :root[data-theme="light"] .toolkit { background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(228,233,243,.56)); border-color:rgba(45,55,78,.10); }
     :root[data-theme="light"] .tool-card:hover { background:rgba(255,255,255,.78); }
     :root[data-theme="light"] .tag { color:#4d5a70; background:rgba(255,255,255,.62); border-color:rgba(45,55,78,.14); }
@@ -359,6 +399,14 @@
       .info-card.wide { grid-column:1/-1; }
       .principles { grid-template-columns:1fr; }
       .toolkit-grid { grid-template-columns:1fr 1fr; }
+      .tech-showcase { margin-top:55px; padding-top:38px; }
+      .tech-showcase-head { display:block; }
+      .tech-showcase-copy { margin-top:12px; }
+      .tech-logo-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+      .tech-logo-card { min-height:130px; padding:13px 7px 11px; }
+      .tech-icon-wrap { width:58px; height:58px; }
+      .tech-icon-wrap img { width:54px; height:54px; }
+      .ecosystem-panel { padding:17px; }
       .tool-card { min-height:0; padding:17px; }
       .tool-card p { min-height:0; }
       .projects-toolbar { align-items:flex-start; flex-direction:column; }
@@ -376,6 +424,8 @@
     }
     @media (max-width:420px) {
       .toolkit-grid { grid-template-columns:1fr; }
+      .tech-logo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .ecosystem-heading { align-items:flex-start; flex-direction:column; }
       h1 { font-size:46px; }
       .hero-actions .btn { flex:1; }
       .contact-link { grid-template-columns:65px 1fr 13px; }
@@ -473,6 +523,41 @@
         </div>
       </div>
     </section>
+
+
+    <div class="tech-showcase reveal">
+      <div class="tech-showcase-head">
+        <div>
+          <p class="section-index">THE TOOLS BEHIND THE WORK</p>
+          <h3>Built with tools<br><span>that move ideas forward.</span></h3>
+        </div>
+        <p class="tech-showcase-copy">A closer look at the languages, frameworks, and engineering tools I use across AI applications, backend services, and software delivery.</p>
+      </div>
+      <div class="tech-logo-grid" aria-label="Programming languages and engineering tools">
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="python" src="https://skillicons.dev/icons?i=python&amp;theme=dark" alt="Python logo" width="64" height="64" loading="lazy" decoding="async"><span>PY</span></div><strong>Python</strong><small>AI · Backend</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="fastapi" src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" alt="FastAPI logo" width="64" height="64" loading="lazy" decoding="async"><span>API</span></div><strong>FastAPI</strong><small>REST services</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="js" src="https://skillicons.dev/icons?i=js&amp;theme=dark" alt="JavaScript logo" width="64" height="64" loading="lazy" decoding="async"><span>JS</span></div><strong>JavaScript</strong><small>Web interfaces</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="html" src="https://skillicons.dev/icons?i=html&amp;theme=dark" alt="HTML5 logo" width="64" height="64" loading="lazy" decoding="async"><span>HTML</span></div><strong>HTML5</strong><small>Web structure</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="css" src="https://skillicons.dev/icons?i=css&amp;theme=dark" alt="CSS3 logo" width="64" height="64" loading="lazy" decoding="async"><span>CSS</span></div><strong>CSS3</strong><small>UI styling</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="docker" src="https://skillicons.dev/icons?i=docker&amp;theme=dark" alt="Docker logo" width="64" height="64" loading="lazy" decoding="async"><span>DK</span></div><strong>Docker</strong><small>Containers</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="git" src="https://skillicons.dev/icons?i=git&amp;theme=dark" alt="Git logo" width="64" height="64" loading="lazy" decoding="async"><span>GIT</span></div><strong>Git</strong><small>Version control</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="github" src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="GitHub logo" width="64" height="64" loading="lazy" decoding="async"><span>GH</span></div><strong>GitHub</strong><small>Collaboration</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="linux" src="https://skillicons.dev/icons?i=linux&amp;theme=dark" alt="Linux logo" width="64" height="64" loading="lazy" decoding="async"><span>LIN</span></div><strong>Linux</strong><small>Development</small></article>
+        <article class="tech-logo-card glass-soft"><div class="tech-icon-wrap"><img data-skill-icon="ai" src="https://skillicons.dev/icons?i=ai&amp;theme=dark" alt="AI technology icon" width="64" height="64" loading="lazy" decoding="async"><span>AI</span></div><strong>AI / LLMs</strong><small>Intelligent apps</small></article>
+      </div>
+      <div class="ecosystem-panel glass-soft">
+        <div class="ecosystem-heading"><span>AI &amp; AUTOMATION ECOSYSTEM</span><span class="ecosystem-live"><i></i> HANDS-ON TOOLKIT</span></div>
+        <div class="ecosystem-chips">
+          <span>LangGraph</span><span>LangChain</span><span>LlamaIndex</span><span>OpenAI APIs</span>
+          <span>Hugging Face</span><span>Qdrant</span><span>Ollama</span><span>Mistral</span>
+          <span>Pydantic</span><span>Streamlit</span><span>n8n</span>
+        </div>
+        <p>Specialized tools used across agent orchestration, retrieval-augmented generation, model integration, and workflow automation.</p>
+      </div>
+      <div class="tech-attribution">Technology marks provided by <a href="https://skillicons.dev" target="_blank" rel="noreferrer">Skill Icons ↗</a></div>
+    </div>
+  </div>
+</section>
 
     <section class="section container" id="projects">
       <div class="section-top reveal">
@@ -583,6 +668,9 @@
         themeToggle.setAttribute("aria-label", "Switch to " + (isLight ? "dark" : "light") + " mode");
         themeToggle.title = "Switch to " + (isLight ? "dark" : "light") + " mode";
         themeMeta.setAttribute("content", isLight ? "#f0f2f8" : "#080910");
+        document.querySelectorAll("[data-skill-icon]").forEach(function (icon) {
+          icon.src = "https://skillicons.dev/icons?i=" + encodeURIComponent(icon.dataset.skillIcon) + "&theme=" + (isLight ? "light" : "dark");
+        });
         if (persist) {
           try { localStorage.setItem("kldyahia-portfolio-theme", isLight ? "light" : "dark"); }
           catch (error) {}
@@ -590,6 +678,9 @@
       }
 
       applyTheme(document.documentElement.dataset.theme || "dark", false);
+      document.querySelectorAll(".tech-icon-wrap img").forEach(function (icon) {
+        icon.addEventListener("error", function () { icon.parentElement.classList.add("is-fallback"); });
+      });
       themeToggle.addEventListener("click", function () {
         applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light", true);
       });

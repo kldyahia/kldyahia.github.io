@@ -46,6 +46,10 @@ jobs:
           head -c 5 assets/Khalid_Yahia_Abdalla_CV.pdf | grep -q '%PDF-'
           grep -q 'href="./assets/Khalid_Yahia_Abdalla_CV.pdf' index.html
           grep -q 'id="themeToggle"' index.html
+          grep -q 'class="tech-showcase reveal"' index.html
+          grep -q 'data-skill-icon="python"' index.html
+          grep -q 'data-skill-icon="fastapi"' index.html
+          grep -q 'LangGraph' index.html
           test -s assets/khalid-portfolio-mark.webp
           test -s assets/khalid-portfolio-favicon.png
           grep -q 'assets/khalid-portfolio-mark.webp' index.html
