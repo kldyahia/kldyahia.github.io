@@ -20,9 +20,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Assemble optimized CV PDF
+        run: |
+          python - <<'PY'
+          import base64, gzip, shutil
+          from pathlib import Path
+
+          payload_dir = Path("assets/.cv-web-payload")
+          encoded = "".join(
+              (payload_dir / f"part-{i}.txt").read_text().strip()
+              for i in range(1, 6)
+          )
+          pdf = gzip.decompress(base64.b64decode(encoded, validate=True))
+          if not pdf.startswith(b"%PDF-"):
+              raise SystemExit("The CV payload is not a valid PDF")
+          output = Path("assets/Khalid_Yahia_Abdalla_CV.pdf")
+          output.write_bytes(pdf)
+          shutil.rmtree(payload_dir)
+          print(f"Prepared downloadable CV ({len(pdf)} bytes)")
+          PY
       - name: Validate portfolio files and critical links
         run: |
           test -s index.html
+          test -s assets/Khalid_Yahia_Abdalla_CV.pdf
+          head -c 5 assets/Khalid_Yahia_Abdalla_CV.pdf | grep -q '%PDF-'
+          grep -q 'href="./assets/Khalid_Yahia_Abdalla_CV.pdf' index.html
+          grep -q 'id="themeToggle"' index.html
           test -s assets/khalid-portfolio-mark.webp
           test -s assets/khalid-portfolio-favicon.png
           grep -q 'assets/khalid-portfolio-mark.webp' index.html

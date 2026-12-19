@@ -9,7 +9,13 @@
   <meta property="og:title" content="Khalid Yahia Abdalla — AI × Full-Stack">
   <meta property="og:description" content="Building intelligent systems and practical digital experiences.">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/241711968?v=4">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("kldyahia-portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
   <link rel="icon" href="assets/khalid-portfolio-favicon.png" type="image/png" sizes="64x64">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +99,14 @@
     .nav .nav-contact { border: 1px solid rgba(255,91,112,.42); border-radius: 999px; padding: 9px 14px; background: rgba(255,67,92,.09); }
     .nav .nav-contact::after { display: none; }
     .menu-toggle { display: none; border: 1px solid var(--glass-border); border-radius: 12px; background: var(--glass); width: 42px; height: 42px; cursor: pointer; }
+    .header-controls { display:flex; align-items:center; gap:8px; order:3; flex:0 0 auto; }
+    .nav { order:2; margin-left:auto; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:8px; height:40px; padding:4px 9px 4px 5px; border:1px solid var(--glass-border); border-radius:999px; background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035)); color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 7px 22px rgba(0,0,0,.14); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); cursor:pointer; font:8px var(--mono); letter-spacing:.09em; transition:transform .2s,border-color .2s,background .2s,box-shadow .2s; }
+    .theme-toggle:hover { transform:translateY(-2px); border-color:rgba(255,91,112,.48); box-shadow:0 9px 24px rgba(255,67,92,.12),inset 0 1px 0 rgba(255,255,255,.12); }
+    .theme-icon { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; color:#ffc66e; background:rgba(255,198,110,.13); font:17px/1 var(--sans); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+    .theme-label { min-width:34px; }
+    .theme-switch { position:relative; display:block; width:27px; height:15px; border:1px solid rgba(255,255,255,.13); border-radius:999px; background:rgba(255,255,255,.09); }
+    .theme-switch i { position:absolute; top:2px; left:2px; width:9px; height:9px; border-radius:50%; background:#ffc66e; box-shadow:0 0 8px rgba(255,198,110,.55); transition:left .22s,background .22s; }
     .hero { padding: 78px 0 78px; }
     .hero-shell { position: relative; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 34px; min-height: 585px; padding: clamp(30px,5vw,68px); border-radius: 34px; overflow: hidden; }
     .hero-shell::before { content:""; position:absolute; width:510px; height:510px; left:-230px; top:-260px; border-radius:50%; background:rgba(255,67,92,.12); filter:blur(55px); }
@@ -237,6 +251,67 @@
     .back-top { position:fixed; z-index:30; right:22px; bottom:22px; width:43px; height:43px; border-radius:15px; border:1px solid rgba(255,255,255,.15); background:rgba(18,20,30,.7); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); color:white; cursor:pointer; opacity:0; pointer-events:none; transform:translateY(10px); transition:.25s; }
     .back-top.visible { opacity:1; pointer-events:auto; transform:none; }
     .back-top:hover { border-color:rgba(255,91,112,.5); color:#ff9aa7; }
+
+    :root[data-theme="light"] {
+      color-scheme:light;
+      --bg:#f0f2f8; --bg-soft:#e7ebf4; --glass:rgba(255,255,255,.58);
+      --glass-strong:rgba(255,255,255,.82); --glass-border:rgba(39,48,70,.14);
+      --glass-border-hot:rgba(217,42,70,.36); --text:#171b29; --muted:#536076;
+      --soft:#748095; --red:#e52f4d; --red-2:#c91f3f; --blue:#3f75ca; --green:#168a69;
+      --shadow:0 22px 65px rgba(47,56,79,.13);
+    }
+    :root[data-theme="light"] body {
+      color:var(--text);
+      background:radial-gradient(ellipse at 9% 4%,rgba(229,47,77,.10),transparent 34rem),
+        radial-gradient(ellipse at 91% 21%,rgba(68,117,196,.10),transparent 36rem),
+        radial-gradient(ellipse at 46% 68%,rgba(157,38,61,.045),transparent 42rem),var(--bg);
+    }
+    :root[data-theme="light"] body::before {
+      opacity:.5;
+      background-image:linear-gradient(rgba(32,44,66,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(32,44,66,.045) 1px,transparent 1px);
+    }
+    :root[data-theme="light"] .site-header { background:rgba(255,255,255,.78); border-color:rgba(40,50,72,.13); box-shadow:0 14px 44px rgba(37,48,75,.12),inset 0 1px 0 rgba(255,255,255,.9); }
+    :root[data-theme="light"] .nav { color:#58647a; }
+    :root[data-theme="light"] .nav a:hover, :root[data-theme="light"] .nav a.active { color:#171b29; }
+    :root[data-theme="light"] .nav .nav-contact { background:rgba(229,47,77,.07); border-color:rgba(217,42,70,.3); }
+    :root[data-theme="light"] .glass { background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.48)); border-color:rgba(40,50,72,.13); box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.92); }
+    :root[data-theme="light"] .glass-soft { background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.43)); border-color:rgba(40,50,72,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
+    :root[data-theme="light"] .menu-toggle { color:#283247; background:rgba(255,255,255,.72); }
+    :root[data-theme="light"] .theme-toggle { color:#253047; background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.62)); border-color:rgba(42,52,73,.15); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 22px rgba(43,52,75,.10); }
+    :root[data-theme="light"] .theme-icon { color:#5a72c9; background:rgba(90,114,201,.11); }
+    :root[data-theme="light"] .theme-switch { background:rgba(70,88,130,.13); border-color:rgba(70,88,130,.18); }
+    :root[data-theme="light"] .theme-switch i { left:14px; background:#5b73cb; box-shadow:0 0 8px rgba(91,115,203,.35); }
+    :root[data-theme="light"] .eyebrow, :root[data-theme="light"] .role-row { color:#59657a; }
+    :root[data-theme="light"] .hero-lead strong { color:#1a2030; }
+    :root[data-theme="light"] .hero-meta, :root[data-theme="light"] .visual-caption { color:#707c91; }
+    :root[data-theme="light"] .section-title .muted { color:#8792a7; }
+    :root[data-theme="light"] .section-intro, :root[data-theme="light"] .body-copy, :root[data-theme="light"] .principle p,
+    :root[data-theme="light"] .tool-card p, :root[data-theme="light"] .project-body p, :root[data-theme="light"] .timeline-item p,
+    :root[data-theme="light"] .resume-band p, :root[data-theme="light"] .contact-shell p { color:#5f6b80; }
+    :root[data-theme="light"] .about-main .big-copy { color:#293247; }
+    :root[data-theme="light"] .info-label, :root[data-theme="light"] .info-card p, :root[data-theme="light"] .tool-top,
+    :root[data-theme="light"] .project-count, :root[data-theme="light"] .project-kicker, :root[data-theme="light"] .panel-label,
+    :root[data-theme="light"] .contact-link small { color:#718096; }
+    :root[data-theme="light"] .toolkit { background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(228,233,243,.56)); border-color:rgba(45,55,78,.10); }
+    :root[data-theme="light"] .tool-card:hover { background:rgba(255,255,255,.78); }
+    :root[data-theme="light"] .tag { color:#4d5a70; background:rgba(255,255,255,.62); border-color:rgba(45,55,78,.14); }
+    :root[data-theme="light"] .filter-btn { color:#5c6880; background:rgba(255,255,255,.65); border-color:rgba(45,55,78,.14); }
+    :root[data-theme="light"] .filter-btn:hover, :root[data-theme="light"] .filter-btn.active { color:#a91f39; background:rgba(229,47,77,.10); }
+    :root[data-theme="light"] .project-card:hover { box-shadow:0 28px 75px rgba(47,56,79,.16),0 0 35px rgba(255,67,92,.06); }
+    :root[data-theme="light"] .project-link { color:#9e3148; }
+    :root[data-theme="light"] .timeline-org { color:#a14d61; }
+    :root[data-theme="light"] .resume-band { background:linear-gradient(120deg,rgba(255,67,92,.10),rgba(255,255,255,.68) 55%,rgba(106,151,236,.10)); border-color:rgba(40,50,72,.13); }
+    :root[data-theme="light"] .contact-shell { background:radial-gradient(ellipse at 0 0,rgba(255,67,92,.09),transparent 50%),linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.58)); }
+    :root[data-theme="light"] .contact-links { border-color:rgba(45,55,78,.13); }
+    :root[data-theme="light"] .contact-link { border-color:rgba(45,55,78,.12); }
+    :root[data-theme="light"] .contact-link strong { color:#263148; }
+    :root[data-theme="light"] .contact-link.whatsapp strong, :root[data-theme="light"] .contact-link.whatsapp .arrow { color:#16865f; }
+    :root[data-theme="light"] .copy-email { color:#45526a; background:rgba(255,255,255,.7); border-color:rgba(45,55,78,.14); }
+    :root[data-theme="light"] .footer-inner { color:#66738a; background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5)); border-color:rgba(40,50,72,.13); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 50px rgba(47,56,79,.10); }
+    :root[data-theme="light"] .toast { color:#263148; background:rgba(255,255,255,.94); border-color:rgba(45,55,78,.16); }
+    :root[data-theme="light"] .back-top { color:#263148; background:rgba(255,255,255,.82); border-color:rgba(45,55,78,.15); }
+    :root[data-theme="light"] .nav.open { background:rgba(255,255,255,.96); border-color:rgba(45,55,78,.14); }
+
     @media (max-width:1000px) {
       .hero-shell { grid-template-columns:1fr  .85fr; padding:36px; gap:16px; }
       h1 { font-size:clamp(48px,6.6vw,70px); }
@@ -249,10 +324,14 @@
     @media (max-width:760px) {
       .container { width:min(100% - 30px,var(--max)); }
       .site-header { width:calc(100% - 22px); top:8px; margin-top:8px; }
-      .header-inner { min-height:60px; padding:0 13px; }
-      .brand { min-width:0; }
-      .menu-toggle { display:block; }
-      .nav { display:none; position:absolute; top:67px; left:0; right:0; flex-direction:column; align-items:stretch; gap:3px; padding:13px; border-radius:18px; background:rgba(12,14,22,.94); border:1px solid rgba(255,255,255,.14); box-shadow:var(--shadow); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+      .header-inner { min-height:60px; padding:0 10px; gap:8px; }
+      .brand { min-width:0; gap:8px; }
+      .header-controls { margin-left:auto; gap:7px; }
+      .theme-toggle { height:38px; gap:6px; padding-right:7px; }
+      .theme-icon { width:26px; height:26px; }
+      .theme-switch { display:none; }
+      .menu-toggle { display:block; width:38px; height:38px; }
+      .nav { display:none; position:absolute; top:67px; left:0; right:0; margin:0; flex-direction:column; align-items:stretch; gap:3px; padding:13px; border-radius:18px; background:rgba(12,14,22,.94); border:1px solid rgba(255,255,255,.14); box-shadow:var(--shadow); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
       .nav.open { display:flex; }
       .nav a { padding:11px 9px; }
       .nav .nav-contact { margin-top:6px; text-align:center; }
@@ -317,7 +396,10 @@
         <img class="brand-mark" src="assets/khalid-portfolio-mark.webp" alt="" width="46" height="46" decoding="async">
         <span><span class="brand-name">KLDYAHIA</span><span class="brand-sub">AI × FULL-STACK</span></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">LIGHT</span><span class="theme-switch" aria-hidden="true"><i></i></span></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a><a href="#stack">Toolkit</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a class="nav-contact" href="#contact">Let's talk <span>↗</span></a>
       </nav>
@@ -335,7 +417,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">Explore my work <span class="arrow">↘</span></a>
             <a class="btn btn-glass" href="mailto:khalid.yahia.abdalla516@gmail.com">Contact me <span class="arrow">↗</span></a>
-            <a class="btn btn-download" href="assets/Khalid_Yahia_Abdalla_CV.pdf" download="Khalid_Yahia_Abdalla_CV.pdf">Download CV <span class="arrow">↓</span></a>
+            <a class="btn btn-download" href="./assets/Khalid_Yahia_Abdalla_CV.pdf?v=20261219" download="Khalid_Yahia_Abdalla_CV.pdf" type="application/pdf">Download CV <span class="arrow">↓</span></a>
           </div>
           <div class="hero-meta"><span><b>01</b> / AGENTIC AI & LLM SYSTEMS</span><span><b>02</b> / BACKEND & WEB APPS</span><span><b>03</b> / API INTEGRATION</span></div>
         </div>
@@ -451,7 +533,8 @@
           <p>Download my current two-page CV in PDF format, ready to view or share.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="assets/Khalid_Yahia_Abdalla_CV.pdf" download="Khalid_Yahia_Abdalla_CV.pdf">Download CV <span class="arrow">↓</span></a>
+          <a class="btn btn-primary" href="./assets/Khalid_Yahia_Abdalla_CV.pdf?v=20261219" download="Khalid_Yahia_Abdalla_CV.pdf" type="application/pdf">Download CV <span class="arrow">↓</span></a>
+          <a class="btn btn-glass" href="./assets/Khalid_Yahia_Abdalla_CV.pdf?v=20261219" target="_blank" rel="noopener noreferrer">Preview CV <span class="arrow">↗</span></a>
           <a class="btn btn-glass" href="mailto:khalid.yahia.abdalla516@gmail.com?subject=Portfolio%20and%20CV">Contact me <span class="arrow">↗</span></a>
         </div>
       </div>
@@ -486,6 +569,31 @@
       const ambient = document.getElementById("ambient");
       const toast = document.getElementById("toast");
       const email = "khalid.yahia.abdalla516@gmail.com";
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = themeToggle.querySelector(".theme-icon");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(theme, persist) {
+        const isLight = theme === "light";
+        document.documentElement.dataset.theme = isLight ? "light" : "dark";
+        themeIcon.textContent = isLight ? "☾" : "☼";
+        themeLabel.textContent = isLight ? "DARK" : "LIGHT";
+        themeToggle.setAttribute("aria-pressed", String(isLight));
+        themeToggle.setAttribute("aria-label", "Switch to " + (isLight ? "dark" : "light") + " mode");
+        themeToggle.title = "Switch to " + (isLight ? "dark" : "light") + " mode";
+        themeMeta.setAttribute("content", isLight ? "#f0f2f8" : "#080910");
+        if (persist) {
+          try { localStorage.setItem("kldyahia-portfolio-theme", isLight ? "light" : "dark"); }
+          catch (error) {}
+        }
+      }
+
+      applyTheme(document.documentElement.dataset.theme || "dark", false);
+      themeToggle.addEventListener("click", function () {
+        applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light", true);
+      });
+
 
       document.getElementById("year").textContent = new Date().getFullYear();
 
